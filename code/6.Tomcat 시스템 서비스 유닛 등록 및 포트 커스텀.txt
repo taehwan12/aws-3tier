@@ -1,0 +1,31 @@
+# systemd 등록용 서비스 파일 생성
+sudo cat << 'EOF' | sudo tee /etc/systemd/system/tomcat.service
+[Unit]
+Description=Apache Tomcat Web Application Container
+After=network.target
+
+[Service]
+Type=forking
+
+Environment=JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+Environment=CATALINA_PID=/usr/local/tomcat/temp/tomcat.pid
+Environment=CATALINA_HOME=/usr/local/tomcat
+Environment=CATALINA_BASE=/usr/local/tomcat
+
+ExecStart=/usr/local/tomcat/bin/startup.sh
+ExecStop=/usr/local/tomcat/bin/shutdown.sh
+
+User=root
+Group=root
+UMask=0007
+RestartSec=10
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# 데몬 리로드 및 WAS 인프라 백그라운드 구동 활성화 (기본 포트: 8080)
+sudo systemctl daemon-reload
+sudo systemctl enable --now tomcat
+sudo netstat -ntlp | grep 8080

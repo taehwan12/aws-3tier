@@ -1,0 +1,3 @@
+# Bastion 서버 안에서 사설 IP를 가진 Tomcat 인스턴스로 SSH 보안 터널링 접속
+ssh -i ~/.ssh/4RSENAL.pem ubuntu@10.250.2.100  # TOMCAT-PRI-2A 예시
+ssh -i ~/.ssh/4RSENAL.pem ubuntu@10.250.12.100 # TOMCAT-PRI-2C 예시

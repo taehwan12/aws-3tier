@@ -1,0 +1,21 @@
+<%@ page import="java.sql.*" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<html>
+<head><title>3-Tier Connection Test</title></head>
+<body>
+<h2>🌐 Web-WAS-RDS End-to-End 트랜잭션 연결 상태 확인</h2>
+<%
+    Connection conn = null;
+    try {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        String url = "jdbc:mysql://arsenal-rds-mysql.c3xxxxxx.ap-northeast-2.rds.amazonaws.com:3306/target_db?useSSL=false&serverTimezone=UTC";
+        conn = DriverManager.getConnection(url, "admin", "Password123!");
+        out.println("<p style='color:green;'>✔️ 대칭 데이터베이스 계층(RDS) 커넥션 풀 체결 성공!</p>");
+    } catch(Exception e) {
+        out.println("<p style='color:red;'>❌ 트랜잭션 파이프라인 연결 실패: " + e.getMessage() + "</p>");
+    } finally {
+        if(conn != null) conn.close();
+    }
+%>
+</body>
+</html>
